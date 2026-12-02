@@ -4,7 +4,7 @@
 # first argument is image path
 # rest is intensity if applicable
 
-import imageio
+import imageio.v3 as imageio
 import sys
 import numpy
 from scale import scale_img
@@ -46,8 +46,13 @@ def main():
                 print (filterName + " with intensity of " +str(filterIntensity))
         
             else:
-                 img_output = filters[filterName](img_output,no_alpha=no_alpha_impact)
-                 print (filterName)
+                i += 1
+                cutoff_val = int(sys.argv[i])
+               
+
+                img_output = filters[filterName](img_output,cutoff=cutoff_val,no_alpha=no_alpha_impact)
+                print (filterName + " with cutoff of " +str(cutoff_val))
+
         elif filterName.lower() == "no_alpha":
             no_alpha_impact = True
             print("No filtering on alpha Channel")
@@ -58,7 +63,7 @@ def main():
             yscale =float(sys.argv[i])
             img_output = scale_img(img_output,yscale,xscale)
             print("scaled horizontally by " + str(xscale))
-            print("scaled horizontally by " + str(yscale))
+            print("scaled vertically by " + str(yscale))
         i += 1
     # make path for output image
     path_split = img_path.rsplit(".",1)

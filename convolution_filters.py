@@ -39,8 +39,6 @@ def sharpen(img,intensity,no_alpha=False):
                               [-1, 5,-1],
                               [0,-1,0]])
     i = intensity/100.0
-
-    print(i)
     filtered = image_filter(copy,sharpen_matrix,3,no_alpha)
 
     blended = i * filtered.astype(numpy.float64) + (1.0 - i) * img.astype(numpy.float64)

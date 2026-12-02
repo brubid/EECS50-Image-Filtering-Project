@@ -34,6 +34,7 @@ def main():
     print("Pixel type:",img.dtype);
     i = 2
     no_alpha_impact = False
+    # apply filters from arguments
     while i < len(sys.argv):
         filterName = sys.argv[i]
         filterIntensity = 0
@@ -50,9 +51,16 @@ def main():
         elif filterName.lower() == "no_alpha":
             no_alpha_impact = True
             print("No filtering on alpha Channel")
-        
+        elif filterName.lower() == "scale":
+            i += 1
+            xscale =float(sys.argv[i])
+            i += 1
+            yscale =float(sys.argv[i])
+            img_output = scale_img(img_output,yscale,xscale)
+            print("scaled horizontally by " + str(xscale))
+            print("scaled horizontally by " + str(yscale))
         i += 1
-
+    # make path for output image
     path_split = img_path.rsplit(".",1)
     output_name = path_split[0]
     output_ext = ""

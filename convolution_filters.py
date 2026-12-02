@@ -18,27 +18,30 @@ def convolution(img, conv_matrix,row_col_size,img_y,img_x, apply_on_alpha):
    
     
 
-def image_filter(img,conv_matrix,row_col_size,apply_on_alpha):
+def image_filter(img,conv_matrix,row_col_size,no_alpha=False):
     height, width, channels = img.shape
     img_copy=img.copy()
     for y in range(int(height)):
         for x in range(int(width)):
-            img[y,x]=convolution(img_copy,conv_matrix,row_col_size,y,x,apply_on_alpha)
+            img[y,x]=convolution(img_copy,conv_matrix,row_col_size,y,x,no_alpha)
     return img
-def box_blur(img,intensity):
+def box_blur(img,intensity,no_alpha=False):
     row_col_size = 2*max(intensity,0)+1
     blur_matrix = numpy.ones((row_col_size,row_col_size))/(row_col_size*row_col_size)
-    return image_filter(img,blur_matrix,row_col_size,True)
+    return image_filter(img.copy(),blur_matrix,row_col_size,no_alpha)
 
 
-def sharpen(img):
+def sharpen(img,intensity,no_alpha=False):
+    copy = img.copy()
+    if intensity == 0:
+        return copy
     sharpen_matrix = numpy.array([[0,-1,0],
                               [-1, 5,-1],
                               [0,-1,0]])
-    return image_filter(img,sharpen_matrix,3,False)
+    i = intensity/100.0
 
-def edge_detect(img):
-    sharpen_matrix = numpy.array([[0,-1,0],
-                              [-1,4,-1],
-                              [0,-1,0]])
-    return image_filter(img,sharpen_matrix,3,False)
+    print(i)
+    filtered = image_filter(copy,sharpen_matrix,3,no_alpha)
+
+    blended = i * filtered.astype(numpy.float64) + (1.0 - i) * img.astype(numpy.float64)
+    return numpy.clip(blended,0,255).astype(numpy.uint8)

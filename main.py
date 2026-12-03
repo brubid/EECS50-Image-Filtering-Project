@@ -10,12 +10,13 @@ import numpy
 from scale import scale_img
 import convolution_filters as conv
 import fourier_filters as fourier
-
+from grayscale import grayscale
 filters = {
     "boxblur": conv.box_blur,
     "sharpen": conv.sharpen,
     "lowpass": fourier.low_pass,
-    "highpass": fourier.high_pass
+    "highpass": fourier.high_pass,
+    "edge_detect": conv.edge_detect
     }
 
 def main():
@@ -34,6 +35,7 @@ def main():
     print("Pixel type:",img.dtype);
     i = 2
     no_alpha_impact = False
+    print("Filters:")
     # apply filters from arguments
     while i < len(sys.argv):
         filterName = sys.argv[i]
@@ -44,18 +46,22 @@ def main():
                 filterIntensity = int(sys.argv[i])
                 img_output = filters[filterName](img_output,filterIntensity,no_alpha=no_alpha_impact)
                 print (filterName + " with intensity of " +str(filterIntensity))
-        
+            elif filterName.lower() == "edge_detect":
+                img_output = filters[filterName](img_output,no_alpha=no_alpha_impact)
+                print ("edge detect")
+
             else:
                 i += 1
                 cutoff_val = int(sys.argv[i])
-               
-
                 img_output = filters[filterName](img_output,cutoff=cutoff_val,no_alpha=no_alpha_impact)
                 print (filterName + " with cutoff of " +str(cutoff_val))
 
         elif filterName.lower() == "no_alpha":
             no_alpha_impact = True
             print("No filtering on alpha Channel")
+        elif filterName.lower() == "alpha":
+            no_alpha_impact = False
+            print("Filtering on alpha Channel")
         elif filterName.lower() == "scale":
             i += 1
             xscale =float(sys.argv[i])
@@ -64,6 +70,8 @@ def main():
             img_output = scale_img(img_output,yscale,xscale)
             print("scaled horizontally by " + str(xscale))
             print("scaled vertically by " + str(yscale))
+        elif filterName.lower() == "grayscale":
+            img_output = grayscale(img_output)
         i += 1
     # make path for output image
     path_split = img_path.rsplit(".",1)

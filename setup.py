@@ -1,6 +1,5 @@
 from setuptools import setup, Extension
 from Cython.Build import cythonize
-import numpy
 files = [
         Extension("convolution_filters",["convolution_filters.py"]),
         Extension("fourier_filters",["fourier_filters.py"]),

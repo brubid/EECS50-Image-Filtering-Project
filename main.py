@@ -71,6 +71,7 @@ def main():
             print("scaled horizontally by " + str(xscale))
             print("scaled vertically by " + str(yscale))
         elif filterName.lower() == "grayscale":
+            print("Converted to grayscale")
             img_output = grayscale(img_output)
         i += 1
     # make path for output image

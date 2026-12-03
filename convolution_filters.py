@@ -1,6 +1,6 @@
 import imageio
 import numpy
-def convolution(img, conv_matrix,row_col_size,img_y,img_x, apply_on_alpha):
+def convolution(img, conv_matrix,row_col_size,img_y,img_x, no_alpha):
     height, width, channels = img.shape
     result = numpy.zeros(channels, dtype=numpy.float64)
 
@@ -10,7 +10,7 @@ def convolution(img, conv_matrix,row_col_size,img_y,img_x, apply_on_alpha):
         for x in range(row_col_size):
             result += (conv_matrix[y,x]*(img[int(img_y-offset+y)%height,int(img_x-offset+x)%width])).astype(numpy.float64)
             
-    if(channels==4) and not apply_on_alpha:
+    if(channels==4) and no_alpha:
         result[3] = img[img_y,img_x][3]
     result = numpy.clip(result,0,255).astype(numpy.uint8)
     return result
@@ -18,7 +18,7 @@ def convolution(img, conv_matrix,row_col_size,img_y,img_x, apply_on_alpha):
    
     
 
-def image_filter(img,conv_matrix,row_col_size,no_alpha=False):
+def image_filter(img,conv_matrix,row_col_size,no_alpha):
     height, width, channels = img.shape
     img_copy=img.copy()
     for y in range(int(height)):
